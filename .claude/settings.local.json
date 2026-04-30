@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm *)",
+      "PowerShell(New-Item *)",
+      "Bash(npm run *)",
+      "PowerShell(Get-ChildItem \"C:\\\\Nafees\\\\Interview\\\\RagAI_task\\\\raga_ai_task\\\\src\" -Recurse | Where-Object { !$_.PSIsContainer } | Select-Object FullName | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\Nafees\\\\Interview\\\\RagAI_task\\\\raga_ai_task\\\\src\\\\\",\"\"\\) })",
+      "Bash(npx tsc *)",
+      "PowerShell(cd \"C:\\\\Nafees\\\\Interview\\\\RagAI_task\\\\raga_ai_task\"; $result = npx tsc --noEmit 2>&1; $result | ForEach-Object { $_ } | Select-Object -First 80)",
+      "PowerShell(Get-ChildItem \"C:\\\\Nafees\\\\Interview\\\\RagAI_task\\\\raga_ai_task\\\\src\" -Recurse | Where-Object { !$_.PSIsContainer } | Select-Object FullName | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\Nafees\\\\Interview\\\\RagAI_task\\\\raga_ai_task\\\\src\\\\\",\"\"\\) } | Sort-Object)",
+      "PowerShell(tree \"C:\\\\Nafees\\\\Interview\\\\RagAI_task\\\\raga_ai_task\\\\src\\\\components\" -L 2)"
+    ]
+  }
+}
