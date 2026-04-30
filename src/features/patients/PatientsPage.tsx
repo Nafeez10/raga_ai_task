@@ -8,8 +8,16 @@ import { usePatientFilters } from '@/hooks/usePatientFilters';
 import type { Patient } from '@/types';
 
 const PatientsPage = () => {
-  const { search, status, department, viewMode, setSearch, setStatus, setDepartment, setViewMode } =
-    usePatientFilters();
+  const {
+    search,
+    status,
+    department,
+    viewMode,
+    setSearch,
+    setStatus,
+    setDepartment,
+    setViewMode,
+  } = usePatientFilters();
 
   const { patients, total, isLoading } = usePatients({
     search,
@@ -18,14 +26,15 @@ const PatientsPage = () => {
   });
 
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between gap-4">
+    <div className='space-y-5 animate-fade-in-up'>
+      <div className='flex items-center justify-between gap-4'>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Patients</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className='text-2xl font-bold tracking-tight'>Patients</h1>
+          <p className='text-sm text-muted-foreground'>
             {isLoading ? 'Loading…' : `${total} patient${total !== 1 ? 's' : ''} found`}
           </p>
         </div>
+
         <PatientViewToggle viewMode={viewMode} onChange={setViewMode} />
       </div>
 
@@ -38,10 +47,16 @@ const PatientsPage = () => {
         onDepartment={setDepartment}
       />
 
-      <PatientList patients={patients} isLoading={isLoading} viewMode={viewMode} />
+      <PatientList
+        patients={patients}
+        isLoading={isLoading}
+        viewMode={viewMode}
+      />
     </div>
   );
 };
+
+// ─── Patient list sub-component ───────────────────────────────────────────────
 
 interface PatientListProps {
   patients: Patient[];
@@ -52,15 +67,15 @@ interface PatientListProps {
 const PatientList = ({ patients, isLoading, viewMode }: PatientListProps) => {
   if (isLoading) {
     return viewMode === 'grid' ? (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-52 w-full rounded-xl" />
+      <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+        {Array.from({ length: 6 }).map((_item, index) => (
+          <Skeleton key={index} className='h-52 w-full rounded-xl' />
         ))}
       </div>
     ) : (
-      <div className="space-y-2">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-16 w-full rounded-lg" />
+      <div className='space-y-2'>
+        {Array.from({ length: 6 }).map((_item, index) => (
+          <Skeleton key={index} className='h-16 w-full rounded-lg' />
         ))}
       </div>
     );
@@ -68,23 +83,23 @@ const PatientList = ({ patients, isLoading, viewMode }: PatientListProps) => {
 
   if (patients.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 py-16 text-center text-muted-foreground">
-        <p className="text-lg font-medium">No patients found</p>
-        <p className="text-sm">Try adjusting your filters</p>
+      <div className='flex flex-col items-center gap-3 py-16 text-center text-muted-foreground'>
+        <p className='text-lg font-medium'>No patients found</p>
+        <p className='text-sm'>Try adjusting your filters</p>
       </div>
     );
   }
 
   return viewMode === 'grid' ? (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {patients.map((p) => (
-        <PatientGridCard key={p.id} patient={p} />
+    <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+      {patients.map((patient, index) => (
+        <PatientGridCard key={patient.id} patient={patient} index={index} />
       ))}
     </div>
   ) : (
-    <div className="space-y-2">
-      {patients.map((p) => (
-        <PatientListRow key={p.id} patient={p} />
+    <div className='space-y-2'>
+      {patients.map((patient, index) => (
+        <PatientListRow key={patient.id} patient={patient} index={index} />
       ))}
     </div>
   );

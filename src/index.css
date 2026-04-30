@@ -25,6 +25,15 @@
   --color-chart-3: hsl(var(--chart-3));
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
+
+  /* Custom animation tokens */
+  --animate-slide-in-left: slide-in-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-slide-out-left: slide-out-left 0.28s cubic-bezier(0.4, 0, 1, 1);
+  --animate-slide-in-down: slide-in-down 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-slide-out-up: slide-out-up 0.22s cubic-bezier(0.4, 0, 1, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-fade-out: fade-out 0.22s ease-in;
+  --animate-fade-in-up: fade-in-up 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @layer base {
@@ -95,4 +104,43 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     margin: 0;
   }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Keyframe definitions */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slide-out-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+@keyframes slide-in-down {
+  from { opacity: 0; transform: translateY(-0.4rem) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slide-out-up {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-0.4rem) scale(0.97); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to   { opacity: 1; transform: translateY(0); }
 }

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import KpiStatsGrid from '@/components/analytics/KpiStatsGrid';
 import DepartmentBarList from '@/components/analytics/DepartmentBarList';
@@ -15,21 +16,21 @@ const AnalyticsPage = () => {
   const { departmentStats, isLoading: deptLoading } = useDepartmentStats();
 
   return (
-    <div className="space-y-6">
+    <div className='space-y-6 animate-fade-in-up'>
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-        <p className="text-sm text-muted-foreground">Platform-wide metrics and trends</p>
+        <h1 className='text-2xl font-bold tracking-tight'>Analytics</h1>
+        <p className='text-sm text-muted-foreground'>Platform-wide metrics and trends</p>
       </div>
 
       <KpiStatsGrid stats={stats} isLoading={statsLoading} />
 
-      <Tabs defaultValue="trends">
+      <Tabs defaultValue='trends'>
         <TabsList>
-          <TabsTrigger value="trends">Trends</TabsTrigger>
-          <TabsTrigger value="departments">Departments</TabsTrigger>
+          <TabsTrigger value='trends'>Trends</TabsTrigger>
+          <TabsTrigger value='departments'>Departments</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="trends" className="mt-4 space-y-4">
+        <TabsContent value='trends' className='mt-4 space-y-4'>
           <Suspense fallback={<ChartSkeleton height={280} />}>
             <PatientVolumeChart data={chartData} isLoading={chartLoading} />
           </Suspense>
@@ -38,8 +39,8 @@ const AnalyticsPage = () => {
           </Suspense>
         </TabsContent>
 
-        <TabsContent value="departments" className="mt-4">
-          <div className="grid gap-4 lg:grid-cols-2">
+        <TabsContent value='departments' className='mt-4'>
+          <div className='grid gap-4 lg:grid-cols-2'>
             <Suspense fallback={<ChartSkeleton height={280} />}>
               <DepartmentPieChart data={departmentStats} isLoading={deptLoading} />
             </Suspense>
